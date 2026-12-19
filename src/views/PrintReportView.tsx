@@ -56,10 +56,10 @@ export const PrintReportView: React.FC<PrintReportViewProps> = ({
   const recentLog = [...sessions].sort((a, b) => b.timestamp - a.timestamp).slice(0, 8);
 
   return (
-    <div className="space-y-5">
-      {/* Screen-only Action Bar */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-card p-4">
-        <button type="button" onClick={onClose} className="btn-secondary">
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden print:block print:overflow-visible">
+      {/* Screen-only Pinned Action Bar (shrink-0) */}
+      <div className="no-print shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 bg-canvas/95 px-3 sm:px-4 py-2.5">
+        <button type="button" onClick={onClose} className="btn-secondary min-h-[40px] px-3 py-1.5 text-xs">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {t.printReport.backAction}
         </button>
@@ -67,19 +67,20 @@ export const PrintReportView: React.FC<PrintReportViewProps> = ({
           <button
             type="button"
             onClick={() => downloadUnifiedPdfReport({ profile, sessions, iqSessions, locale })}
-            className="btn-primary"
+            className="btn-primary min-h-[40px] px-3.5 py-1.5 text-xs"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             {t.iqLab.downloadPdf}
           </button>
-          <button type="button" onClick={() => window.print()} className="btn-secondary">
+          <button type="button" onClick={() => window.print()} className="btn-secondary min-h-[40px] px-3.5 py-1.5 text-xs">
             <Printer className="h-4 w-4" aria-hidden="true" />
             {t.printReport.printAction}
           </button>
         </div>
       </div>
 
-      {/* Printable Document Sheet */}
+      {/* Printable Document Sheet (Scrolls internally on screen, prints full length) */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 py-3 print:overflow-visible print:p-0">
       <article className="mx-auto max-w-4xl rounded-2xl border border-border bg-white p-6 sm:p-10 shadow-card space-y-6">
         <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b-2 border-primary-600 pb-5">
           <div className="flex items-center gap-3">
@@ -417,6 +418,7 @@ export const PrintReportView: React.FC<PrintReportViewProps> = ({
           }
         />
       </article>
+      </div>
     </div>
   );
 };

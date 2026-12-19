@@ -971,20 +971,20 @@ export const GameIntroDemo: React.FC<GameIntroDemoProps> = ({
 
   return (
     <div className="rounded-2xl border border-border bg-white overflow-hidden shadow-xs">
-      {/* Header strip */}
-      <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-3.5 py-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink">
+      {/* Compact Header strip */}
+      <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-3 py-1.5">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-ink">
           <Film className="h-3.5 w-3.5 text-primary-600" aria-hidden="true" />
           {isHindi ? 'त्वरित डेमो' : 'Quick Demo'}
         </span>
-        <span className="font-mono text-[11px] font-semibold text-slate-500">
-          {isHindi ? `${totalSec} सेकंड विज़ुअल डेमो` : `${totalSec}s visual demo`}
-          {reducedMotion && !playing ? (isHindi ? ' · स्थिर दृश्य' : ' · Static preview') : ''}
+        <span className="font-mono text-[10px] font-semibold tabular-nums text-slate-500">
+          {isHindi ? `${totalSec} सेकंड डेमो` : `${totalSec}s demo`}
+          {reducedMotion && !playing ? (isHindi ? ' · स्थिर' : ' · Static') : ''}
         </span>
       </div>
 
-      {/* 16:9 Viewport */}
-      <div className="relative aspect-video w-full bg-slate-50 overflow-hidden">
+      {/* Capped 16:9 Viewport (max-h-36 sm:max-h-48 so Start Exercise stays visible) */}
+      <div className="relative h-32 sm:h-44 max-h-36 sm:max-h-48 w-full bg-slate-50 overflow-hidden flex items-center justify-center">
         {videoUrl ? (
           <video
             ref={videoRef}
@@ -997,17 +997,17 @@ export const GameIntroDemo: React.FC<GameIntroDemoProps> = ({
               const v = e.currentTarget;
               if (v.duration > 0) setProgress(v.currentTime / v.duration);
             }}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         ) : (
           <AnimatedSvgWalkthrough gameId={gameId} progress={progress} />
         )}
       </div>
 
-      {/* Video-Style Transport Bar & Caption */}
-      <div className="border-t border-slate-100 bg-white px-3.5 py-2.5 space-y-2">
+      {/* Compact Video-Style Transport Bar & Caption */}
+      <div className="border-t border-slate-100 bg-white px-3 py-2 space-y-1.5">
         {/* Progress Scrubber */}
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200">
           <div
             className="h-full rounded-full bg-primary-600"
             style={{ width: `${Math.round(progress * 100)}%` }}
@@ -1015,28 +1015,28 @@ export const GameIntroDemo: React.FC<GameIntroDemoProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-medium text-slate-700 leading-snug flex-1 min-w-[160px]">
+          <p className="text-[11px] font-medium text-slate-700 leading-snug flex-1 min-w-[140px] truncate">
             {liveCaption}
           </p>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="font-mono text-[11px] text-slate-500 mr-1">
-              0:0{elapsedSec} / 0:0{totalSec}
+          <div className="flex items-center gap-1 shrink-0">
+            <span className="font-mono text-[10px] tabular-nums text-slate-500 mr-1">
+              0:0{elapsedSec}/0:0{totalSec}
             </span>
             <button
               type="button"
               onClick={handleTogglePlay}
               aria-label={playing ? 'Pause visual demo' : 'Play visual demo'}
-              className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 text-xs font-bold text-ink hover:bg-slate-100"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2 text-[11px] font-bold text-ink hover:bg-slate-100"
             >
               {playing ? (
                 <>
-                  <Pause className="h-3.5 w-3.5 text-primary-700" aria-hidden="true" />
+                  <Pause className="h-3 w-3 text-primary-700" aria-hidden="true" />
                   <span>{isHindi ? 'रोकें' : 'Pause'}</span>
                 </>
               ) : (
                 <>
-                  <Play className="h-3.5 w-3.5 text-primary-700" aria-hidden="true" />
+                  <Play className="h-3 w-3 text-primary-700" aria-hidden="true" />
                   <span>{isHindi ? 'चलाएं' : 'Play'}</span>
                 </>
               )}
@@ -1045,9 +1045,9 @@ export const GameIntroDemo: React.FC<GameIntroDemoProps> = ({
               type="button"
               onClick={handleReplay}
               aria-label="Replay visual demo"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
             </button>
           </div>
         </div>

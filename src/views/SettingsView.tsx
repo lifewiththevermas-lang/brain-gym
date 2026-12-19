@@ -211,13 +211,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+      {/* Pinned Settings Header (shrink-0) */}
+      <div className="shrink-0 border-b border-slate-200/70 bg-canvas/95 px-3 sm:px-4 py-2.5">
+        <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-ink">
           {t.settings.title}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">{t.settings.subtitle}</p>
+        <p className="text-xs text-slate-600 truncate">{t.settings.subtitle}</p>
       </div>
+
+      {/* Internal Scrollable Settings Content */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 pt-3 pb-3 space-y-5">
 
       {/* 0. Language / भाषा Switcher Card */}
       <section className="bg-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -946,7 +950,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-teal-300 bg-white px-3 text-xs font-bold text-teal-800 hover:bg-teal-50"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{isHindi ? 'पहले कॉपी सेव करें' : 'Save Copy First'}</span>
+                <span>{isHindi ? 'पहले कॉपी सेव करें और रीसेट' : 'Save Copy First & Reset'}</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -1030,6 +1034,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
         <WellnessDisclaimer variant="card" />
       </section>
+      </div>
     </div>
   );
 };

@@ -200,7 +200,7 @@ export const en = {
   },
   settings: {
     title: 'Settings & Data Management',
-    subtitle: 'Manage local profiles, accessibility preferences, and encrypted-free offline backups.',
+    subtitle: 'Manage local profiles, accessibility preferences, and encryption-free offline backups.',
     profilesTitle: 'Local Workspace Profiles',
     profilesSubtitle:
       'Track separate training histories on one device for individuals, families, students, or clinics.',

@@ -942,9 +942,14 @@ class StorageService {
   public async ensureDefaultAdminAsync(
     data: AppStorageData
   ): Promise<{ changed: boolean; nextData: AppStorageData }> {
-    const alreadySeeded =
-      typeof window !== 'undefined' &&
-      window.localStorage.getItem(ADMIN_DEFAULT_SEED_KEY) === '1';
+    let alreadySeeded = false;
+    if (typeof window !== 'undefined') {
+      try {
+        alreadySeeded = window.localStorage.getItem(ADMIN_DEFAULT_SEED_KEY) === '1';
+      } catch {
+        alreadySeeded = false;
+      }
+    }
 
     const existingMaster = data.adminAccounts.find(
       (a) => a.id === MASTER_ADMIN_ID && a.role === 'master_admin' && a.username === 'SUM&SUN'

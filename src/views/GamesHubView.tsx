@@ -6,6 +6,7 @@ import { getLocalizedGame, getLocalizedGames, PILLAR_COLORS, PILLAR_ORDER } from
 import { formatRelativeDate, getGameStats, selectDailyMixGames } from '../services/adaptiveEngine';
 import { getDifficultyBadgeSummary } from '../services/difficultyConfig';
 import { ScienceModal } from '../components/ScienceModal';
+import { WellnessDisclaimer } from '../components/WellnessDisclaimer';
 import { audioService } from '../services/audioService';
 
 interface GamesHubViewProps {
@@ -43,139 +44,143 @@ export const GamesHubView: React.FC<GamesHubViewProps> = ({
     selectedPillar === 'all' ? allGames : allGames.filter((g) => g.pillar === selectedPillar);
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 border border-primary-200/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-800">
-          {isHindi ? 'दिमागी लैब · 10 स्मार्ट अभ्यास' : 'Cognitive Lab · 10 Adaptive Exercises'}
-        </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-          {t.homeHub.cognitiveTileTitle}
-        </h1>
-        <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">{t.gamesHub.subtitle}</p>
-      </div>
-
-      {/* Upgraded Layered-Gradient Daily 5-Min Mix Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 p-5 sm:p-7 text-white shadow-elevated ring-1 ring-inset ring-white/20">
-        {/* Subtle Ambient Radial Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-teal-300/20 blur-3xl"
-        />
-
-        <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-3 min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 backdrop-blur-sm px-3 py-1 text-xs font-bold tracking-wide text-teal-50">
-              <Sparkles className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
-              {t.home.mixTimeBadge}
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+      {/* Pinned Header + Pillar Filter Pills (shrink-0) */}
+      <div className="shrink-0 space-y-2 border-b border-slate-200/70 bg-canvas/95 px-2.5 sm:px-4 pt-2.5 pb-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-ink truncate">
+              {t.homeHub.cognitiveTileTitle}
+            </h1>
+            <span className="hidden sm:inline-flex items-center rounded-full bg-primary-50 border border-primary-200/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-800">
+              {isHindi ? '10 स्मार्ट अभ्यास' : '10 Adaptive Games'}
             </span>
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                {t.home.mixTitle}
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm text-teal-50/90">
-                {t.home.mixSubtitle}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              {dailyMixQueue.map((gameId, idx) => {
-                const g = getLocalizedGame(gameId, locale);
-                return (
-                  <span
-                    key={gameId}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white/15 backdrop-blur-sm px-3 py-1.5 text-xs font-bold text-white border border-white/20 shadow-xs"
-                  >
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/25 font-mono text-[11px] font-black tabular-nums">
-                      {idx + 1}
-                    </span>
-                    <span className="truncate">{g.name}</span>
-                  </span>
-                );
-              })}
-            </div>
           </div>
-
           <button
             type="button"
             onClick={() => {
               audioService.play('click');
               onStartDailyMix(dailyMixQueue);
             }}
-            className="inline-flex min-h-[48px] w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-black text-teal-900 shadow-lg ring-1 ring-white/40 hover:bg-teal-50 hover:shadow-xl active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-700"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-teal-600 to-teal-700 px-3 text-xs font-extrabold text-white shadow-xs hover:from-teal-700 hover:to-teal-800 active:scale-[0.98] transition-all"
           >
-            <span>{isHindi ? 'रोज़ का मिक्स शुरू करें ▶' : 'Start Daily Mix ▶'}</span>
+            <Sparkles className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
+            <span>{isHindi ? '5-मिनट मिक्स ▶' : '5-Min Mix ▶'}</span>
           </button>
         </div>
-      </section>
 
-      {/* Upgraded Cohesive Filter Pill Bar (Momentum Scroll on Mobile, Deep-Teal Active) */}
-      <div
-        role="tablist"
-        aria-label="Filter exercises by cognitive pillar"
-        className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible -mx-1 px-1"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={selectedPillar === 'all'}
-          onClick={() => {
-            audioService.play('click');
-            setSelectedPillar('all');
-          }}
-          className={`inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-150 active:scale-[0.98] ${
-            selectedPillar === 'all'
-              ? 'bg-gradient-to-b from-primary-600 to-primary-700 text-white shadow-sm ring-1 ring-primary-700/20'
-              : 'bg-white border border-slate-200/90 text-slate-700 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-800'
-          }`}
+        {/* Pinned Filter Pill Bar */}
+        <div
+          role="tablist"
+          aria-label="Filter exercises by cognitive pillar"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible"
         >
-          <span>{t.gamesHub.allPillars}</span>
-          <span
-            className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-extrabold tabular-nums ${
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedPillar === 'all'}
+            onClick={() => {
+              audioService.play('click');
+              setSelectedPillar('all');
+            }}
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all duration-150 active:scale-[0.98] ${
               selectedPillar === 'all'
-                ? 'bg-white/20 text-white'
-                : 'bg-slate-100 text-slate-600'
+                ? 'bg-gradient-to-b from-primary-600 to-primary-700 text-white shadow-xs ring-1 ring-primary-700/20'
+                : 'bg-white border border-slate-200/90 text-slate-700 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-800'
             }`}
           >
-            10
-          </span>
-        </button>
-
-        {PILLAR_ORDER.map((pillar) => {
-          const isActive = selectedPillar === pillar;
-          return (
-            <button
-              key={pillar}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => {
-                audioService.play('click');
-                setSelectedPillar(pillar);
-              }}
-              className={`inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-150 active:scale-[0.98] ${
-                isActive
-                  ? 'bg-gradient-to-b from-primary-600 to-primary-700 text-white shadow-sm ring-1 ring-primary-700/20'
-                  : 'bg-white border border-slate-200/90 text-slate-700 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-800'
+            <span>{t.gamesHub.allPillars}</span>
+            <span
+              className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-extrabold tabular-nums ${
+                selectedPillar === 'all'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-slate-100 text-slate-600'
               }`}
             >
-              <span>{t.pillars[pillar]}</span>
-              <span
-                className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-extrabold tabular-nums ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+              10
+            </span>
+          </button>
+
+          {PILLAR_ORDER.map((pillar) => {
+            const isActive = selectedPillar === pillar;
+            return (
+              <button
+                key={pillar}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  audioService.play('click');
+                  setSelectedPillar(pillar);
+                }}
+                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all duration-150 active:scale-[0.98] ${
+                  isActive
+                    ? 'bg-gradient-to-b from-primary-600 to-primary-700 text-white shadow-xs ring-1 ring-primary-700/20'
+                    : 'bg-white border border-slate-200/90 text-slate-700 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-800'
                 }`}
               >
-                2
-              </span>
-            </button>
-          );
-        })}
+                <span>{t.pillars[pillar]}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-extrabold tabular-nums ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  2
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Games Grid */}
-      <div className="grid gap-4 md:grid-cols-2">
+      {/* Internal Scrollable Card Grid (ONLY this region scrolls) */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-2.5 sm:px-4 pt-3 pb-3 space-y-4">
+        {/* Upgraded Layered-Gradient Daily 5-Min Mix Hero Banner */}
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 p-4 sm:p-5 text-white shadow-sm ring-1 ring-inset ring-white/20">
+          <div className="relative flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-teal-50">
+                  <Sparkles className="h-3 w-3 text-amber-200" aria-hidden="true" />
+                  {t.home.mixTimeBadge}
+                </span>
+                <h2 className="text-base sm:text-lg font-black tracking-tight text-white">
+                  {t.home.mixTitle}
+                </h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {dailyMixQueue.map((gameId, idx) => {
+                  const g = getLocalizedGame(gameId, locale);
+                  return (
+                    <span
+                      key={gameId}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white border border-white/20"
+                    >
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/25 font-mono text-[10px] font-black tabular-nums">
+                        {idx + 1}
+                      </span>
+                      <span className="truncate">{g.name}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                audioService.play('click');
+                onStartDailyMix(dailyMixQueue);
+              }}
+              className="inline-flex min-h-[44px] w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-2 text-xs sm:text-sm font-black text-teal-900 shadow-sm hover:bg-teal-50 active:scale-[0.98] transition-all"
+            >
+              <span>{isHindi ? 'रोज़ का मिक्स शुरू करें ▶' : 'Start Daily Mix ▶'}</span>
+            </button>
+          </div>
+        </section>
+
+        {/* Games Grid */}
+        <div className="grid gap-3.5 md:grid-cols-2">
         {visibleGames.map((game) => {
           const colors = PILLAR_COLORS[game.pillar];
           const level = profile.levels[game.id];
@@ -295,6 +300,8 @@ export const GamesHubView: React.FC<GamesHubViewProps> = ({
             </article>
           );
         })}
+        </div>
+        <WellnessDisclaimer variant="footer" />
       </div>
 
       <ScienceModal

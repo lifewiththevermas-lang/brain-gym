@@ -44,6 +44,7 @@ import {
 } from '../services/adaptiveEngine';
 import { getLatestIqBand, getLocalizedIqPillarMeta, IQ_PILLAR_ORDER } from '../services/iq/iqEngine';
 import { CustomDropdown } from '../components/ui/CustomDropdown';
+import { WellnessDisclaimer } from '../components/WellnessDisclaimer';
 import { formatOrdinal } from '../utils/formatters';
 import { audioService } from '../services/audioService';
 
@@ -174,33 +175,35 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header + Direct jsPDF Download & Print Preview */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+      {/* Pinned Analytics Header + Direct jsPDF Download & Print Preview (shrink-0) */}
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 bg-canvas/95 px-3 sm:px-4 py-2.5">
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-ink truncate">
             {t.analytics.title}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="hidden sm:block text-xs text-slate-600 truncate">
             {isHindi
               ? 'दिमागी लैब तत्परता और IQ लैब स्कोर ट्रेंड का एकीकृत विश्लेषण।'
               : 'Unified Cognitive Lab readiness psychometrics and IQ Lab score band trends.'}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             disabled={exportingPdf}
             onClick={handleDownloadPdfClick}
-            className="btn-primary"
+            className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-primary-500 to-primary-600 px-3 text-xs font-bold text-white shadow-xs hover:from-primary-600 hover:to-primary-700 active:scale-[0.98] disabled:opacity-60"
           >
-            <Download className={`h-4 w-4 ${exportingPdf ? 'animate-bounce' : ''}`} aria-hidden="true" />
+            <Download className={`h-3.5 w-3.5 ${exportingPdf ? 'animate-bounce' : ''}`} aria-hidden="true" />
             <span>
               {exportingPdf
                 ? isHindi
-                  ? 'PDF बन रहा है…'
-                  : 'Generating PDF…'
-                : t.iqLab.downloadPdf}
+                  ? 'PDF…'
+                  : 'PDF…'
+                : isHindi
+                  ? 'PDF रिपोर्ट'
+                  : 'Download PDF'}
             </span>
           </button>
           <button
@@ -209,13 +212,17 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
               audioService.play('click');
               onOpenPrintReport();
             }}
-            className="btn-secondary"
+            aria-label={isHindi ? 'प्रिंट दृश्य' : 'Print View'}
+            className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-ink shadow-xs hover:bg-slate-50 active:scale-[0.98]"
           >
-            <Printer className="h-4 w-4" aria-hidden="true" />
-            <span>{isHindi ? 'प्रिंट दृश्य' : 'Print View'}</span>
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden xs:inline">{isHindi ? 'प्रिंट' : 'Print'}</span>
           </button>
         </div>
       </div>
+
+      {/* Internal Scrollable Analytics Content */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 pt-3 pb-3 space-y-5">
 
       {/* Clinical Psychometric KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -734,6 +741,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
           </div>
         </section>
       )}
+      <WellnessDisclaimer variant="footer" />
+      </div>
     </div>
   );
 };

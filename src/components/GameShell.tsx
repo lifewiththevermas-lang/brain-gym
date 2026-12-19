@@ -226,10 +226,10 @@ export const GameShell: React.FC<GameShellProps> = ({
     mixState !== null && mixState.currentIndex < mixState.queue.length - 1;
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
-      {/* Top Bar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden mx-auto w-full max-w-4xl px-3 py-2.5 sm:px-6 sm:py-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+      {/* Pinned Top Bar (shrink-0) */}
+      <div className="shrink-0 mb-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
           {phase === 'briefing' || phase === 'summary' ? (
             <button
               type="button"
@@ -237,27 +237,29 @@ export const GameShell: React.FC<GameShellProps> = ({
                 audioService.play('click');
                 onExit();
               }}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-white text-slate-700 hover:bg-slate-50"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-white text-slate-700 hover:bg-slate-50"
               aria-label={t.gameShell.backBtn}
             >
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
           ) : null}
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${colors.badge}`}>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${colors.badge}`}>
                 {t.pillars[game.pillar]}
               </span>
               {isMixActive && mixState && (
-                <span className="inline-flex items-center rounded-full bg-secondary-50 px-2.5 py-0.5 text-xs font-semibold text-secondary-700 border border-secondary-100">
+                <span className="inline-flex items-center rounded-full bg-secondary-50 px-2 py-0.5 text-[11px] font-semibold text-secondary-700 border border-secondary-100">
                   {t.gameShell.mixStepLabel} {mixState.currentIndex + 1}/{mixState.queue.length}
                 </span>
               )}
-              <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+              <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-slate-700">
                 {t.gameShell.levelLabel} {phase === 'briefing' ? level : playedLevel}
               </span>
             </div>
-            <h1 className="text-lg sm:text-xl font-bold text-ink mt-0.5">{game.name}</h1>
+            <h1 className="text-base sm:text-lg font-bold text-ink truncate leading-tight mt-0.5">
+              {game.name}
+            </h1>
           </div>
         </div>
 
@@ -268,7 +270,7 @@ export const GameShell: React.FC<GameShellProps> = ({
               audioService.play('click');
               setPhase((p) => (p === 'playing' ? 'paused' : 'playing'));
             }}
-            className="btn-secondary min-h-[44px] px-4 py-2 text-sm"
+            className="btn-secondary min-h-[40px] px-3.5 py-1.5 text-xs shrink-0"
             aria-label={t.gameShell.pauseBtn}
           >
             <Pause className="h-4 w-4" aria-hidden="true" />
@@ -277,119 +279,122 @@ export const GameShell: React.FC<GameShellProps> = ({
         )}
       </div>
 
-      {/* BRIEFING VIEW */}
+      {/* BRIEFING VIEW — Pinned Start Exercise footer guarantees zero-scroll CTA visibility at 375x667 & 667x375 */}
       {phase === 'briefing' && (
-        <div className="bg-card p-5 sm:p-8 space-y-6 animate-page-enter">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-5">
-            <div className="space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary-700">
-                {t.gameShell.briefingTitle}
-              </p>
-              <h2 className="text-2xl font-bold text-ink">{game.name}</h2>
-              <p className="text-sm text-slate-600">{game.shortDesc}</p>
-            </div>
-            <div className="flex flex-wrap gap-2 sm:flex-col sm:items-end">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
-                <Clock className="h-3.5 w-3.5 text-primary-600" aria-hidden="true" />
-                ~{Math.max(1, Math.round(game.estimatedSeconds / 60))} {isHindi ? 'मिनट' : 'min'} ({game.estimatedSeconds}s)
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-800 border border-primary-100">
-                <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                {t.gameShell.adaptiveLevel}: {level} / 10
-              </span>
-              <span className="inline-flex items-center rounded-xl bg-indigo-50 px-3 py-1 text-[11px] font-mono font-semibold text-secondary-800 border border-indigo-100">
-                {getDifficultyBadgeSummary(game.id, level)}
-              </span>
-            </div>
-          </div>
-
-          {/* Quick Visual Intro Demo + How to Play */}
-          <div className="grid gap-5 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-6">
-              <GameIntroDemo
-                gameId={game.id}
-                videoUrl={game.videoUrl}
-                reducedMotion={reducedMotion}
-              />
-            </div>
-
-            <div className="lg:col-span-6 space-y-4">
-              <div className="rounded-xl border border-border bg-slate-50/70 p-4 space-y-2.5">
-                <h3 className="text-sm font-bold text-ink">{t.gameShell.rulesHeading}</h3>
-                <ul className="space-y-2 text-sm text-slate-700">
-                  {game.rules.map((rule, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-bold text-primary-800">
-                        {idx + 1}
-                      </span>
-                      <span className="leading-relaxed">{rule}</span>
-                    </li>
-                  ))}
-                </ul>
+        <div className="flex-1 min-h-0 bg-card flex flex-col overflow-hidden animate-page-enter">
+          <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-5 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-primary-700">
+                  {t.gameShell.briefingTitle}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600">{game.shortDesc}</p>
               </div>
-
-              <div className="rounded-xl border border-border bg-slate-50/70 p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-ink">{t.gameShell.controlsHeading}</h3>
-                  <span className="text-[11px] font-semibold text-primary-700">
-                    {game.targetSkill}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <Keyboard className="mt-0.5 h-4 w-4 shrink-0 text-secondary-600" aria-hidden="true" />
-                  <div>
-                    <span className="font-semibold text-ink">{t.gameShell.keyboardLabel}: </span>
-                    {game.controls.keyboard}
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true" />
-                  <div>
-                    <span className="font-semibold text-ink">{t.gameShell.touchLabel}: </span>
-                    {game.controls.touch}
-                  </div>
-                </div>
+              <div className="flex flex-wrap gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                  <Clock className="h-3 w-3 text-primary-600" aria-hidden="true" />
+                  ~{Math.max(1, Math.round(game.estimatedSeconds / 60))} {isHindi ? 'मिनट' : 'min'}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-lg bg-primary-50 px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-primary-800 border border-primary-100">
+                  <Award className="h-3 w-3" aria-hidden="true" />
+                  L{level}/10
+                </span>
+                <span className="inline-flex items-center rounded-lg bg-indigo-50 px-2.5 py-1 text-[10px] font-mono font-semibold tabular-nums text-secondary-800 border border-indigo-100">
+                  {getDifficultyBadgeSummary(game.id, level)}
+                </span>
               </div>
             </div>
+
+            {/* Capped Visual Intro Demo + How to Play */}
+            <div className="grid gap-3.5 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-6">
+                <GameIntroDemo
+                  gameId={game.id}
+                  videoUrl={game.videoUrl}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
+
+              <div className="lg:col-span-6 space-y-3">
+                <div className="rounded-xl border border-border bg-slate-50/70 p-3 space-y-1.5">
+                  <h3 className="text-xs font-bold text-ink">{t.gameShell.rulesHeading}</h3>
+                  <ul className="space-y-1.5 text-xs text-slate-700">
+                    {game.rules.map((rule, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-100 text-[10px] font-bold text-primary-800">
+                          {idx + 1}
+                        </span>
+                        <span className="leading-relaxed">{rule}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-border bg-slate-50/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xs font-bold text-ink">{t.gameShell.controlsHeading}</h3>
+                    <span className="text-[10px] font-semibold text-primary-700">
+                      {game.targetSkill}
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2 text-xs text-slate-700">
+                    <Keyboard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary-600" aria-hidden="true" />
+                    <div>
+                      <span className="font-semibold text-ink">{t.gameShell.keyboardLabel}: </span>
+                      {game.controls.keyboard}
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2 text-xs text-slate-700">
+                    <Smartphone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-600" aria-hidden="true" />
+                    <div>
+                      <span className="font-semibold text-ink">{t.gameShell.touchLabel}: </span>
+                      {game.controls.touch}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                audioService.play('click');
-                onExit();
-              }}
-              className="btn-secondary"
-            >
-              {t.gameShell.backBtn}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                audioService.play('click');
-                startRound(level);
-              }}
-              className="btn-primary px-8 text-base"
-              autoFocus
-            >
-              <Play className="h-5 w-5" aria-hidden="true" />
-              {t.gameShell.startBtn}
-            </button>
+          {/* Pinned Briefing CTA Footer (Always visible without scrolling) */}
+          <div className="shrink-0 border-t border-slate-200/80 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3 space-y-1.5">
+            <div className="flex items-center justify-between gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  audioService.play('click');
+                  onExit();
+                }}
+                className="btn-secondary min-h-[44px] px-4 py-2 text-xs sm:text-sm"
+              >
+                {t.gameShell.backBtn}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  audioService.play('click');
+                  startRound(level);
+                }}
+                className="btn-primary min-h-[44px] flex-1 sm:flex-none px-6 py-2 text-sm sm:text-base"
+                autoFocus
+              >
+                <Play className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                {t.gameShell.startBtn}
+              </button>
+            </div>
+            <WellnessDisclaimer variant="inline" />
           </div>
-
-          <WellnessDisclaimer variant="inline" />
         </div>
       )}
 
       {/* COUNTDOWN VIEW */}
       {phase === 'countdown' && (
-        <div className="bg-card flex min-h-[380px] flex-col items-center justify-center p-8 text-center">
+        <div className="flex-1 min-h-0 bg-card flex flex-col items-center justify-center p-6 text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary-700">
             {t.gameShell.getReady}
           </p>
           <div
-            className="mt-4 flex h-28 w-28 items-center justify-center rounded-3xl bg-primary-50 border-2 border-primary-200 text-6xl font-extrabold text-primary-700 font-mono"
+            className="mt-4 flex h-28 w-28 items-center justify-center rounded-3xl bg-primary-50 border-2 border-primary-200 text-6xl font-extrabold text-primary-700 font-mono tabular-nums"
             aria-live="assertive"
           >
             {countdownNum}
@@ -400,9 +405,9 @@ export const GameShell: React.FC<GameShellProps> = ({
 
       {/* ACTIVE GAMEPLAY + HUD + PAUSE OVERLAY */}
       {(phase === 'playing' || phase === 'paused') && (
-        <div className="space-y-4 animate-page-enter">
-          {/* Crisp High-Contrast Real-Time HUD */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 sm:p-4 shadow-sm backdrop-blur-sm">
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden gap-2.5 animate-page-enter">
+          {/* Crisp High-Contrast Real-Time HUD (shrink-0) */}
+          <div className="shrink-0 rounded-2xl border border-slate-200/90 bg-white/95 p-2.5 sm:p-3.5 shadow-sm backdrop-blur-sm">
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3 items-center">
               <div className="rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -484,7 +489,7 @@ export const GameShell: React.FC<GameShellProps> = ({
 
           {/* Game Canvas Container with Subtle Tap Feedback */}
           <div
-            className={`relative bg-card p-4 sm:p-6 min-h-[420px] flex flex-col justify-center ${
+            className={`relative flex-1 min-h-0 overflow-y-auto bg-card p-3.5 sm:p-6 flex flex-col justify-center ${
               tapFeedback === 'good'
                 ? 'animate-tap-good border-emerald-300/80'
                 : tapFeedback === 'wrong'
@@ -567,7 +572,7 @@ export const GameShell: React.FC<GameShellProps> = ({
 
       {/* END-OF-ROUND SUMMARY */}
       {phase === 'summary' && summaryData && (
-        <div className="bg-card p-6 sm:p-8 space-y-6 animate-page-enter">
+        <div className="flex-1 min-h-0 overflow-y-auto bg-card p-5 sm:p-7 space-y-5 animate-page-enter">
           <div className="text-center space-y-2">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-700 border border-primary-200">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />

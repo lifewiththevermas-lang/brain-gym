@@ -781,10 +781,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col overflow-x-hidden">
-      {/* Admin Top Header */}
-      <header className="no-print sticky top-0 z-30 border-b border-indigo-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
+    <div className="h-[100dvh] max-h-[100dvh] w-full overflow-hidden bg-canvas text-ink flex flex-col">
+      {/* Pinned Admin Top Header (shrink-0) */}
+      <header className="no-print shrink-0 z-30 border-b border-indigo-200/80 bg-white/95 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <BrainGymLogo size="sm" showText />
             {isMasterAdmin ? (
@@ -835,8 +835,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
       </header>
 
-      {/* Main Workspace */}
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 space-y-6 animate-page-enter">
+      {/* Main Workspace (Internal Scroll — Zero Outer Window Scroll, Zero Inner Horizontal Overflow) */}
+      <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-6 lg:px-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto w-full max-w-6xl min-w-0 space-y-5 animate-page-enter">
         {/* Read-Only Individual Report Drill-In */}
         {reportProfile ? (
           <div className="space-y-4">
@@ -1322,11 +1323,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {/* 2. Top Champions Highlight Bar (Global for Master Admin / Group-Scoped for Sub-Admin) */}
                 <section
                   aria-label={isMasterAdmin ? 'Global Top Champions' : 'Group Top Champions'}
-                  className="grid gap-3.5 md:grid-cols-2"
+                  className="grid gap-3.5 md:grid-cols-2 min-w-0"
                 >
                   {/* Cognitive Lab Champion */}
                   <div
-                    className={`rounded-2xl border p-4 sm:p-5 flex items-center justify-between gap-3 ${
+                    className={`min-w-0 overflow-hidden rounded-2xl border p-4 sm:p-5 flex items-center justify-between gap-3 ${
                       topChampions.cognitive?.isGoldGrandmaster
                         ? 'border-amber-300 bg-gradient-to-r from-amber-50 via-yellow-50/90 to-amber-50'
                         : 'border-primary-200/80 bg-white shadow-xs'
@@ -1382,7 +1383,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                   {/* IQ Lab Champion */}
                   <div
-                    className={`rounded-2xl border p-4 sm:p-5 flex items-center justify-between gap-3 ${
+                    className={`min-w-0 overflow-hidden rounded-2xl border p-4 sm:p-5 flex items-center justify-between gap-3 ${
                       topChampions.iq?.isGoldGrandmaster
                         ? 'border-amber-300 bg-gradient-to-r from-amber-50 via-yellow-50/90 to-amber-50'
                         : 'border-secondary-200/80 bg-white shadow-xs'
@@ -2659,6 +2660,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           </>
         )}
+        </div>
       </main>
 
       {/* CREATE USER MODAL */}

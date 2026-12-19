@@ -47,6 +47,7 @@ import {
 import { CustomDropdown } from '../components/ui/CustomDropdown';
 import { IqTestEngine } from '../components/IqTestEngine';
 import { IqResultsView } from '../components/IqResultsView';
+import { WellnessDisclaimer } from '../components/WellnessDisclaimer';
 import { audioService } from '../services/audioService';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -283,17 +284,19 @@ export const IqLabView: React.FC<IqLabViewProps> = ({
 
   if (subView === 'testing' && activeRun) {
     return (
-      <IqTestEngine
-        mode={activeRun.mode}
-        ageBand={ageBand}
-        questions={activeRun.questions}
-        strictTimerSec={activeRun.strictTimerSec}
-        onComplete={handleTestComplete}
-        onExit={() => {
-          setActiveRun(null);
-          setSubView('hub');
-        }}
-      />
+      <div className="flex-1 min-h-0 overflow-y-auto px-2.5 sm:px-4 py-2">
+        <IqTestEngine
+          mode={activeRun.mode}
+          ageBand={ageBand}
+          questions={activeRun.questions}
+          strictTimerSec={activeRun.strictTimerSec}
+          onComplete={handleTestComplete}
+          onExit={() => {
+            setActiveRun(null);
+            setSubView('hub');
+          }}
+        />
+      </div>
     );
   }
 
@@ -302,30 +305,32 @@ export const IqLabView: React.FC<IqLabViewProps> = ({
     const pillar = latestResult.targetPillar;
     const lvl = latestResult.targetLevel ?? latestResult.session.levelPlayed;
     return (
-      <IqResultsView
-        session={latestResult.session}
-        attempts={latestResult.attempts}
-        reducedMotion={reducedMotion}
-        onLaunchCognitiveGame={onLaunchCognitiveGame}
-        onDownloadPdf={onDownloadPdf}
-        onNextLevel={
-          lvl < 10
-            ? () =>
-                startSession(mode === 'full' || mode === 'quick' ? 'practice' : mode, {
-                  pillar: pillar ?? weakest.pillar,
-                  level: Math.min(10, lvl + 1),
-                })
-            : undefined
-        }
-        onRetryLevel={() =>
-          startSession(mode, {
-            pillar,
-            level: lvl,
-            overrideRetake: true,
-          })
-        }
-        onReturnToHub={() => setSubView('hub')}
-      />
+      <div className="flex-1 min-h-0 overflow-y-auto px-2.5 sm:px-4 py-3">
+        <IqResultsView
+          session={latestResult.session}
+          attempts={latestResult.attempts}
+          reducedMotion={reducedMotion}
+          onLaunchCognitiveGame={onLaunchCognitiveGame}
+          onDownloadPdf={onDownloadPdf}
+          onNextLevel={
+            lvl < 10
+              ? () =>
+                  startSession(mode === 'full' || mode === 'quick' ? 'practice' : mode, {
+                    pillar: pillar ?? weakest.pillar,
+                    level: Math.min(10, lvl + 1),
+                  })
+              : undefined
+          }
+          onRetryLevel={() =>
+            startSession(mode, {
+              pillar,
+              level: lvl,
+              overrideRetake: true,
+            })
+          }
+          onReturnToHub={() => setSubView('hub')}
+        />
+      </div>
     );
   }
 
@@ -346,7 +351,36 @@ export const IqLabView: React.FC<IqLabViewProps> = ({
   const ageBandOptions = getAgeBandOptions(locale);
 
   return (
-    <div className="space-y-6">
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+      {/* Pinned Compact IQ Lab Sub-Header (shrink-0) */}
+      <div className="shrink-0 flex items-center justify-between gap-2 border-b border-slate-200/70 bg-canvas/95 px-2.5 sm:px-4 py-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-ink truncate">
+            {t.iqLab.title}
+          </h1>
+          <span
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${iqTier.badgeCls}`}
+          >
+            {iqTier.tone === 'gold' ? (
+              <Crown className="h-3 w-3 text-amber-600" aria-hidden="true" />
+            ) : (
+              <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+            )}
+            {iqTier.label}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => startSession('weak-spot')}
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-secondary-600 to-indigo-700 px-3 text-xs font-extrabold text-white shadow-xs hover:from-secondary-700 hover:to-indigo-800 active:scale-[0.98] transition-all"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
+          <span>{isHindi ? '6-प्रश्न अभ्यास ▶' : '6-Q Drill ▶'}</span>
+        </button>
+      </div>
+
+      {/* Internal Scrollable IQ Lab Content */}
+      <div className="flex-1 min-h-0 overflow-y-auto px-2.5 sm:px-4 pt-3 pb-3 space-y-5">
       {/* 1. MODERN DARK-INDIGO-TO-SLATE HERO SCORECARD */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 p-5 sm:p-7 text-white shadow-elevated ring-1 ring-inset ring-white/15">
         <div
@@ -945,6 +979,9 @@ export const IqLabView: React.FC<IqLabViewProps> = ({
           })}
         </div>
       </section>
+
+      <WellnessDisclaimer variant="footer" />
+      </div>
 
       {/* 7-Day Retake Guard Modal (Portaled to document.body so scroll never clips) */}
       {showRetakeModal &&

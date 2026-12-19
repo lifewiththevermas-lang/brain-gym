@@ -496,26 +496,27 @@ export const StartPage: React.FC<StartPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col justify-between px-4 py-8 sm:px-6 sm:py-10">
-      <div className="mx-auto w-full max-w-lg flex-1 flex flex-col justify-center">
-        {/* Centered Brand Masthead + Top EN | हिंदी Language Toggle */}
-        <header className="text-center space-y-3 mb-7">
-          <div className="flex justify-end mb-1">
-            <LanguageToggle />
-          </div>
-          <div className="flex justify-center">
-            <BrainGymLogo size="lg" showText />
-          </div>
-          <p className="text-sm sm:text-base font-medium text-slate-600">
-            {t.app.tagline} · {t.homeHub.cognitiveTileTitle} &amp; {t.homeHub.iqTileTitle}
+    <div className="h-[100dvh] max-h-[100dvh] w-full overflow-hidden bg-canvas text-ink flex flex-col justify-between px-3 py-2.5 sm:px-6 sm:py-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      {/* Compact Pinned Top Brand Bar + EN | हिंदी Toggle */}
+      <header className="shrink-0 mx-auto w-full max-w-lg space-y-1">
+        <div className="flex items-center justify-between gap-2">
+          <BrainGymLogo size="sm" showText />
+          <LanguageToggle compact />
+        </div>
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+          <p className="truncate font-medium">
+            {t.app.tagline}
           </p>
-          <div className="flex justify-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              {t.app.offlineBadge} · {isHindi ? '100% मुफ़्त' : '100% Free'}
-            </span>
-          </div>
-        </header>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800">
+            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            {isHindi ? '100% मुफ़्त' : '100% Free'}
+          </span>
+        </div>
+      </header>
+
+      {/* Center Auth Stage (Fits zero-scroll on 375x667; long Admin/Register forms scroll cleanly inside) */}
+      <div className="flex-1 min-h-0 flex items-center justify-center overflow-y-auto py-2">
+        <div className="w-full max-w-lg my-auto">
 
         {/* HIDDEN #admin / ?portal=admin CONSOLE AUTH & RECOVERY SCREENS */}
         {adminMode ? (
@@ -1307,22 +1308,24 @@ export const StartPage: React.FC<StartPageProps> = ({
           </main>
         ) : (
           /* CLEAN USER SIGN IN / CREATE ACCOUNT / CONTINUE AS GUEST CARD */
-          <main className="bg-card p-6 sm:p-8 space-y-6 animate-page-enter">
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-bold text-primary-800">
-                <User className="h-3.5 w-3.5" aria-hidden="true" />
-                {t.startPage.userPortalTitle}
-              </span>
-              <h1 className="text-2xl font-extrabold text-ink">
-                {showUserForgot
-                  ? isHindi
-                    ? 'पासवर्ड रीसेट अनुरोध भेजें'
-                    : 'Request Password Reset'
-                  : isHindi
-                    ? 'Brain Gym में लॉग इन करें'
-                    : 'Sign In to Brain Gym'}
-              </h1>
-              <p className="text-xs text-slate-600">
+          <main className="bg-card p-4 sm:p-6 space-y-3.5 animate-page-enter">
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <h1 className="text-lg sm:text-xl font-extrabold text-ink">
+                  {showUserForgot
+                    ? isHindi
+                      ? 'पासवर्ड रीसेट अनुरोध भेजें'
+                      : 'Request Password Reset'
+                    : isHindi
+                      ? 'Brain Gym में लॉग इन करें'
+                      : 'Sign In to Brain Gym'}
+                </h1>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-[10px] font-bold text-primary-800">
+                  <User className="h-3 w-3" aria-hidden="true" />
+                  {t.startPage.userPortalTitle}
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-600">
                 {showUserForgot
                   ? isHindi
                     ? 'कोई ईमेल सर्वर ज़रूरी नहीं — आपका अनुरोध सीधे आपके शिक्षक या एडमिन को दिख जाएगा।'
@@ -1363,13 +1366,13 @@ export const StartPage: React.FC<StartPageProps> = ({
                         setUserTab(tabItem.id);
                         setErrorMsg(null);
                       }}
-                      className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold transition-all ${
+                      className={`flex min-h-[42px] items-center justify-center gap-1 rounded-lg px-1 sm:px-2 text-[11px] sm:text-xs font-bold transition-all ${
                         active
                           ? 'bg-white text-ink shadow-xs'
                           : 'text-slate-600 hover:text-ink'
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 hidden xs:inline" aria-hidden="true" />
                       <span className="truncate">{tabItem.label}</span>
                     </button>
                   );
@@ -1753,22 +1756,22 @@ export const StartPage: React.FC<StartPageProps> = ({
             )}
           </main>
         )}
+        </div>
       </div>
 
-      {/* Consistent Global Disclaimer + Subtle #admin Console Link + Studio Credit */}
-      <div className="mx-auto w-full max-w-4xl space-y-1">
+      {/* Compact Pinned Footer: SUM & SAN LAB + WellnessDisclaimer + subtle #admin Link */}
+      <footer className="shrink-0 mx-auto w-full max-w-4xl flex flex-col items-center gap-0.5 pt-1 text-center">
+        <StudioCreditBadge className="py-0.5" />
         <WellnessDisclaimer
           variant="footer"
+          className="mt-0 pt-0 border-t-0"
           onOpenAdmin={() => {
             audioService.play('click');
             onOpenAdminHash();
             setAdminMode(true);
           }}
         />
-        <div className="flex justify-center">
-          <StudioCreditBadge />
-        </div>
-      </div>
+      </footer>
     </div>
   );
 };

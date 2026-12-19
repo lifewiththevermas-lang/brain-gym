@@ -24,6 +24,7 @@ import { Layout } from './components/Layout';
 import { GameShell } from './components/GameShell';
 import { OnboardingGuideModal } from './components/OnboardingGuideModal';
 import { CelebrationFireworks } from './components/CelebrationFireworks';
+import { SwUpdateToast } from './components/SwUpdateToast';
 import { renderCognitiveGame } from './games/GameRenderer';
 import { StartPage } from './views/StartPage';
 import { AdminDashboard } from './views/AdminDashboard';
@@ -674,6 +675,7 @@ export const App: React.FC = () => {
             return { ok: false, error: saveResult.error };
           }}
         />
+        <SwUpdateToast />
       </ErrorBoundary>
       </LanguageProvider>
     );
@@ -688,7 +690,7 @@ export const App: React.FC = () => {
         onPersistLocale={handlePersistLocale}
       >
       <ErrorBoundary scope="app" onExit={handleExitGame}>
-        <div className="min-h-screen bg-canvas text-ink">
+        <div className="h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col bg-canvas text-ink">
           <GameShell
             game={gameDef}
             level={activeProfile.levels[activeGameId]}
@@ -720,6 +722,7 @@ export const App: React.FC = () => {
           }}
           onClose={() => setCelebrationState(null)}
         />
+        <SwUpdateToast />
       </ErrorBoundary>
       </LanguageProvider>
     );
@@ -749,8 +752,6 @@ export const App: React.FC = () => {
           handleUpdateSettings({ soundEnabled: !data.settings.soundEnabled })
         }
         onOpenGuide={() => setManualGuideOpen(true)}
-        onOpenAdmin={openAdminRoute}
-        hideFooterDisclaimer={showPrintReport}
         storageWarning={storageWarning}
       >
         {showPrintReport ? (
@@ -776,8 +777,7 @@ export const App: React.FC = () => {
             onStartDailyMix={handleStartDailyMix}
             onEnterIqLab={() => setActiveTab('iq')}
             onOpenAnalytics={() => setActiveTab('analytics')}
-            onOpenGuide={() => setManualGuideOpen(true)}
-            onLogout={handleSignOut}
+            onOpenAdmin={openAdminRoute}
           />
         ) : activeTab === 'cognitive' ? (
           <GamesHubView
@@ -925,6 +925,7 @@ export const App: React.FC = () => {
         }}
         onClose={() => setCelebrationState(null)}
       />
+      <SwUpdateToast />
     </ErrorBoundary>
     </LanguageProvider>
   );

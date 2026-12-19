@@ -41,9 +41,13 @@ export const LanguageProvider: React.FC<{
   // Keep synced if storage settings load a different locale explicitly
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem(DEVICE_LANG_KEY);
-      if (!saved && (initialLocale === 'hi' || initialLocale === 'en')) {
-        setLocaleState(initialLocale);
+      try {
+        const saved = window.localStorage.getItem(DEVICE_LANG_KEY);
+        if (!saved && (initialLocale === 'hi' || initialLocale === 'en')) {
+          setLocaleState(initialLocale);
+        }
+      } catch {
+        // Ignore private browsing storage restrictions
       }
     }
   }, [initialLocale]);

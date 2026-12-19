@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    margin: 0;
+    overscroll-behavior: none;
+  }
+
   html {
     font-size: 16px;
     background-color: #f8fafc;
@@ -64,7 +74,13 @@
   }
 
   button,
-  [role='button'] {
+  [role='button'],
+  [role='tab'],
+  [role='radio'],
+  [role='switch'],
+  a,
+  input,
+  label {
     touch-action: manipulation;
   }
 
@@ -198,7 +214,11 @@
   }
 
   html,
-  body {
+  body,
+  #root {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     background: #ffffff !important;
     color: #0f172a !important;
     font-size: 12px !important;
