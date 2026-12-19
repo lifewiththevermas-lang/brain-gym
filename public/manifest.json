@@ -1,0 +1,19 @@
+{
+  "name": "Brain Gym — Cognitive Wellness & Training",
+  "short_name": "Brain Gym",
+  "description": "Offline-first adaptive cognitive wellness and daily brain training PWA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0D9488",
+  "orientation": "any",
+  "categories": ["health", "education", "medical", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
