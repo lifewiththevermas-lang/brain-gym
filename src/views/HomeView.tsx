@@ -167,7 +167,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const baselineCount = Math.min(3, sessions.length);
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col justify-between gap-1.5 sm:gap-2.5 p-2 sm:p-4 lg:p-6 overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col justify-center gap-2 sm:gap-3.5 px-2.5 py-2 sm:px-4 sm:py-4 lg:px-6 overflow-hidden">
       {/* 1. Compact 1-Row Greeting + Streak (No duplicate Guide / Log Out buttons) */}
       <header className="shrink-0 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -202,7 +202,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 2. Two Compact, Equal-Sized Hero Lab Cards (Both visible together above bottom nav) */}
       <section
         aria-label="Primary Training Labs"
-        className="grid gap-2 sm:gap-3 md:grid-cols-2 md:flex-1 md:min-h-0 md:items-stretch"
+        className="grid gap-2 sm:gap-3 md:grid-cols-2"
       >
         {/* Tile 1: Cognitive Lab (Teal #0D9488) */}
         <article className="relative overflow-hidden rounded-2xl border border-slate-200/90 ring-1 ring-primary-200/50 bg-white p-3 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2">
@@ -213,16 +213,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-xs">
                   <Brain className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <h2 className="text-sm sm:text-xl font-extrabold tracking-tight text-ink leading-tight truncate">
-                    {t.homeHub.cognitiveTileTitle}
-                  </h2>
-                  <p className="text-[11px] sm:text-xs text-slate-600 truncate">
-                    {isHindi
-                      ? '10 स्मार्ट खेल · याददाश्त, ध्यान और गति'
-                      : '10 adaptive games · memory, focus & speed'}
-                  </p>
-                </div>
+                <h2 className="text-sm sm:text-xl font-extrabold tracking-tight text-ink leading-tight truncate">
+                  {t.homeHub.cognitiveTileTitle}
+                </h2>
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <span
@@ -240,6 +233,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </div>
             </div>
+            <p className="text-[11px] sm:text-xs font-medium text-slate-600 leading-snug">
+              {t.homeHub.cognitiveTileSubtitle}
+            </p>
 
             {/* Compact Inline Micro-Stats Strip */}
             <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px]">
@@ -305,20 +301,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary-600 text-white shadow-xs">
                   <Sparkles className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <h2 className="text-sm sm:text-xl font-extrabold tracking-tight text-ink leading-tight truncate">
-                    {t.homeHub.iqTileTitle}
-                  </h2>
-                  <p className="text-[11px] sm:text-xs text-slate-600 truncate">
-                    {isKidsMode
-                      ? isHindi
-                        ? 'मज़ेदार चित्र पहेलियाँ और स्टार बैज'
-                        : 'Fun visual pattern puzzles & star tiers'
-                      : isHindi
-                        ? 'IQ टेस्ट, मैट्रिक्स तर्क और नियम व्याख्या'
-                        : 'IQ checks, matrix logic & rule breakdowns'}
-                  </p>
-                </div>
+                <h2 className="text-sm sm:text-xl font-extrabold tracking-tight text-ink leading-tight truncate">
+                  {t.homeHub.iqTileTitle}
+                </h2>
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <span
@@ -336,6 +321,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </div>
             </div>
+            <p className="text-[11px] sm:text-xs font-medium text-slate-600 leading-snug">
+              {isKidsMode
+                ? isHindi
+                  ? 'बच्चों के लिए चित्र पहेलियाँ और स्टार बैज'
+                  : 'Visual puzzles & star badges for kids'
+                : t.homeHub.iqTileSubtitle}
+            </p>
 
             {/* Compact Inline Micro-Stats Strip */}
             <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px]">
@@ -417,10 +409,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </span>
       </button>
 
-      {/* 4. Compact Visible Footer Line (SUM & SAN LAB + WellnessDisclaimer + subtle Admin link) */}
-      <footer className="no-print shrink-0 flex flex-col items-center gap-0 text-center">
-        <StudioCreditBadge compact className="py-0 text-[11px]" />
-        <WellnessDisclaimer variant="footer" onOpenAdmin={onOpenAdmin} className="mt-0 pt-0 border-t-0 text-[10px]" />
+      {/* 4. Compact Balanced Footer (SUM & SAN LAB + quiet creator line + WellnessDisclaimer + subtle Admin link) */}
+      <footer className="no-print shrink-0 flex flex-col items-center gap-0.5 pt-0.5 text-center">
+        <div className="flex flex-col items-center">
+          <StudioCreditBadge compact className="py-0 text-[11px]" />
+          <p className="text-[10px] leading-tight text-slate-400">
+            {isHindi ? 'सुमन और संदीप की रचना' : 'A Suman & Sandeep creation'}
+          </p>
+        </div>
+        <WellnessDisclaimer
+          variant="footer"
+          onOpenAdmin={onOpenAdmin}
+          className="mt-0 pt-0 border-t-0 text-[10px]"
+        />
       </footer>
     </div>
   );

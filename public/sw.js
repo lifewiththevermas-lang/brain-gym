@@ -1,4 +1,4 @@
-const CACHE_NAME = 'brain-gym-cache-v25';
+const CACHE_NAME = 'brain-gym-cache-v26';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

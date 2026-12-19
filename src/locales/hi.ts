@@ -33,12 +33,11 @@ export const hi: LocaleDictionary = {
   } as Record<Pillar, string>,
   homeHub: {
     cognitiveTileTitle: 'दिमागी लैब',
-    cognitiveTileSubtitle:
-      'याददाश्त, ध्यान, रफ़्तार, लचीलापन और स्थानिक सोच के 10 मज़ेदार रोज़ाना खेल',
+    cognitiveTileSubtitle: '10 खेल · याददाश्त, ध्यान और गति',
     cognitiveCta: 'दिमागी लैब खोलें',
     cognitiveQuickCta: 'रोज़ का 5-मिनट मिक्स शुरू करें',
     iqTileTitle: 'IQ लैब',
-    iqTileSubtitle: 'समय वाले IQ टेस्ट, पैटर्न पहेलियाँ और आसान नियम समझाने वाले अभ्यास',
+    iqTileSubtitle: '5 हिस्से · पैटर्न और तर्क जांच',
     iqCta: 'IQ लैब खोलें',
     iqTakeBaseline: 'पहला टेस्ट दें',
     iqLatestBand: 'अनुमानित IQ स्तर',

@@ -32,12 +32,11 @@ export const en = {
   } as Record<Pillar, string>,
   homeHub: {
     cognitiveTileTitle: 'Cognitive Lab',
-    cognitiveTileSubtitle:
-      '10 adaptive daily games for memory, attention, speed, flexibility & spatial skills',
+    cognitiveTileSubtitle: '10 games · Memory, focus & speed',
     cognitiveCta: 'Enter Cognitive Lab',
     cognitiveQuickCta: 'Start Daily 5-Min Mix',
     iqTileTitle: 'IQ Lab',
-    iqTileSubtitle: 'Timed IQ assessments, matrix logic & step-by-step rule breakdowns',
+    iqTileSubtitle: '5 pillars · Matrices & logic checks',
     iqCta: 'Enter IQ Lab',
     iqTakeBaseline: 'Take Baseline',
     iqLatestBand: 'Estimated IQ Band',
