@@ -1308,10 +1308,10 @@ export const StartPage: React.FC<StartPageProps> = ({
           </main>
         ) : (
           /* CLEAN USER SIGN IN / CREATE ACCOUNT / CONTINUE AS GUEST CARD */
-          <main className="bg-card p-4 sm:p-6 space-y-3.5 animate-page-enter">
+          <main className="bg-card p-3.5 sm:p-5 space-y-2.5 sm:space-y-3 animate-page-enter">
             <div className="space-y-0.5">
               <div className="flex items-center justify-between gap-2">
-                <h1 className="text-lg sm:text-xl font-extrabold text-ink">
+                <h1 className="text-base sm:text-xl font-extrabold text-ink">
                   {showUserForgot
                     ? isHindi
                       ? 'पासवर्ड रीसेट अनुरोध भेजें'
@@ -1325,7 +1325,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                   {t.startPage.userPortalTitle}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[11px] text-slate-600 leading-snug">
                 {showUserForgot
                   ? isHindi
                     ? 'कोई ईमेल सर्वर ज़रूरी नहीं — आपका अनुरोध सीधे आपके शिक्षक या एडमिन को दिख जाएगा।'
@@ -1570,11 +1570,11 @@ export const StartPage: React.FC<StartPageProps> = ({
                 )}
 
                 {userTab === 'register' && (
-                  <form onSubmit={handleUserRegisterSubmit} className="space-y-4">
-                    <div className="space-y-1.5">
+                  <form onSubmit={handleUserRegisterSubmit} className="space-y-2">
+                    <div className="space-y-1">
                       <label
                         htmlFor="user-reg-name"
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                        className="block text-[11px] font-bold uppercase tracking-wider text-slate-600"
                       >
                         {t.startPage.registerNameLabel}
                       </label>
@@ -1586,31 +1586,50 @@ export const StartPage: React.FC<StartPageProps> = ({
                         placeholder={isHindi ? 'जैसे: आरव वर्मा' : 'e.g., Alex Rivera'}
                         maxLength={40}
                         required
-                        className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-sm"
+                        className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-base sm:text-sm"
                       />
                     </div>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="space-y-1.5">
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="space-y-1">
                         <label
                           htmlFor="user-reg-tag"
-                          className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 truncate"
                         >
-                          {t.startPage.registerTagLabel}
+                          {isHindi ? 'भूमिका / टैग' : 'Profile Tag'}
                         </label>
                         <input
                           id="user-reg-tag"
                           type="text"
                           value={regTag}
                           onChange={(e) => setRegTag(e.target.value)}
-                          placeholder={isHindi ? 'छात्र, व्यक्तिगत...' : 'Personal, Patient, Student...'}
+                          placeholder={isHindi ? 'छात्र, व्यक्तिगत' : 'Student, Personal'}
                           maxLength={24}
-                          className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-sm"
+                          className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-base sm:text-sm"
                         />
                       </div>
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
+                        <label
+                          htmlFor="user-reg-pin"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 truncate"
+                        >
+                          {isHindi ? 'पिन (वैकल्पिक)' : 'PIN (Optional)'}
+                        </label>
+                        <input
+                          id="user-reg-pin"
+                          type="password"
+                          value={regPin}
+                          onChange={(e) => setRegPin(e.target.value)}
+                          placeholder={isHindi ? 'खाली छोड़ें' : 'Optional'}
+                          autoComplete="new-password"
+                          className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-base sm:text-sm"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="space-y-1">
                         <label
                           htmlFor="user-reg-email"
-                          className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 truncate"
                         >
                           {isHindi ? 'ईमेल (वैकल्पिक)' : 'Email (Optional)'}
                         </label>
@@ -1619,95 +1638,78 @@ export const StartPage: React.FC<StartPageProps> = ({
                           type="email"
                           value={regEmail}
                           onChange={(e) => setRegEmail(e.target.value)}
-                          placeholder="name@example.com"
+                          placeholder="name@mail.com"
                           maxLength={80}
-                          className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-sm"
+                          className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-base sm:text-sm"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label
+                          htmlFor="user-reg-joincode"
+                          className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 truncate"
+                        >
+                          {isHindi ? 'कक्षा कोड (वैकल्पिक)' : 'Join Code (Optional)'}
+                        </label>
+                        <input
+                          id="user-reg-joincode"
+                          type="text"
+                          value={regJoinCode}
+                          onChange={(e) => {
+                            setRegJoinCode(e.target.value.toUpperCase());
+                            setErrorMsg(null);
+                          }}
+                          placeholder="TCH-7K4M"
+                          maxLength={16}
+                          autoCapitalize="characters"
+                          spellCheck={false}
+                          className={`w-full h-10 rounded-xl border bg-white px-3 font-mono text-base sm:text-sm font-bold tracking-wider uppercase ${
+                            joinCodeInvalid
+                              ? 'border-rose-400 focus-visible:ring-rose-500/30'
+                              : matchedJoinAdmin
+                              ? 'border-teal-400 focus-visible:ring-teal-500/30'
+                              : 'border-slate-300'
+                          }`}
                         />
                       </div>
                     </div>
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="user-reg-pin"
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+                    {trimmedRegJoinCode.length === 0 ? (
+                      <p className="text-[11px] text-slate-500 leading-tight">
+                        {isHindi
+                          ? 'व्यक्तिगत खाते के लिए कक्षा/क्लिनिक कोड खाली छोड़ें।'
+                          : 'Leave Join Code blank for a personal account.'}
+                      </p>
+                    ) : matchedJoinAdmin ? (
+                      <div
+                        role="status"
+                        data-testid="joincode-valid-preview"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-800"
                       >
-                        {t.startPage.pinOptionalLabel}
-                      </label>
-                      <input
-                        id="user-reg-pin"
-                        type="password"
-                        value={regPin}
-                        onChange={(e) => setRegPin(e.target.value)}
-                        placeholder={isHindi ? 'बिना पिन के लिए खाली छोड़ें' : 'Leave blank for quick local sign-in'}
-                        autoComplete="new-password"
-                        className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-sm"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="user-reg-joincode"
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-600"
-                      >
-                        {isHindi ? 'कक्षा / क्लिनिक कोड (वैकल्पिक)' : 'Class / Clinic Code (Optional)'}
-                      </label>
-                      <input
-                        id="user-reg-joincode"
-                        type="text"
-                        value={regJoinCode}
-                        onChange={(e) => {
-                          setRegJoinCode(e.target.value.toUpperCase());
-                          setErrorMsg(null);
-                        }}
-                        placeholder="e.g., TCH-7K4M"
-                        maxLength={16}
-                        autoCapitalize="characters"
-                        spellCheck={false}
-                        className={`w-full min-h-[48px] rounded-xl border bg-white px-3.5 font-mono text-sm font-bold tracking-wider uppercase ${
-                          joinCodeInvalid
-                            ? 'border-rose-400 focus-visible:ring-rose-500/30'
-                            : matchedJoinAdmin
-                            ? 'border-teal-400 focus-visible:ring-teal-500/30'
-                            : 'border-slate-300'
-                        }`}
-                      />
-                      {trimmedRegJoinCode.length === 0 ? (
-                        <p className="text-[11px] text-slate-500">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-700" aria-hidden="true" />
+                        <span>
                           {isHindi
-                            ? 'व्यक्तिगत खाते के लिए खाली छोड़ें।'
-                            : 'Leave blank for a personal account.'}
-                        </p>
-                      ) : matchedJoinAdmin ? (
-                        <div
-                          role="status"
-                          data-testid="joincode-valid-preview"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800"
-                        >
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-700" aria-hidden="true" />
-                          <span>
-                            {isHindi
-                              ? `✓ जुड़ेंगे: ${matchedJoinAdmin.orgName} (${matchedJoinAdmin.displayName})`
-                              : `✓ Will join: ${matchedJoinAdmin.orgName} (${matchedJoinAdmin.displayName})`}
-                          </span>
-                        </div>
-                      ) : (
-                        <p
-                          role="alert"
-                          data-testid="joincode-invalid-error"
-                          className="flex items-start gap-1.5 text-xs font-semibold text-rose-700"
-                        >
-                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span>
-                            {isHindi
-                              ? 'कोड नहीं मिला या बंद है। अपने शिक्षक/एडमिन से जांचें या खाली छोड़ें।'
-                              : 'Code not found or inactive. Double-check with your admin or leave blank.'}
-                          </span>
-                        </p>
-                      )}
-                    </div>
+                            ? `✓ जुड़ेंगे: ${matchedJoinAdmin.orgName} (${matchedJoinAdmin.displayName})`
+                            : `✓ Will join: ${matchedJoinAdmin.orgName} (${matchedJoinAdmin.displayName})`}
+                        </span>
+                      </div>
+                    ) : (
+                      <p
+                        role="alert"
+                        data-testid="joincode-invalid-error"
+                        className="flex items-start gap-1.5 text-xs font-semibold text-rose-700"
+                      >
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {isHindi
+                            ? 'कोड नहीं मिला या बंद है। अपने शिक्षक/एडमिन से जांचें या खाली छोड़ें।'
+                            : 'Code not found or inactive. Double-check with your admin or leave blank.'}
+                        </span>
+                      </p>
+                    )}
 
                     <button
                       type="submit"
                       disabled={submitting || joinCodeInvalid}
-                      className="btn-primary w-full disabled:opacity-50"
+                      className="btn-primary min-h-[44px] py-2 w-full disabled:opacity-50"
                     >
                       <span>
                         {submitting
@@ -1740,7 +1742,7 @@ export const StartPage: React.FC<StartPageProps> = ({
                 )}
 
                 {userTab !== 'guest' && (
-                  <div className="border-t border-slate-100 pt-3 text-center">
+                  <div className="border-t border-slate-100 pt-2 text-center">
                     <button
                       type="button"
                       onClick={handleGuestSubmit}
@@ -1761,10 +1763,10 @@ export const StartPage: React.FC<StartPageProps> = ({
 
       {/* Compact Pinned Footer: SUM & SAN LAB + WellnessDisclaimer + subtle #admin Link */}
       <footer className="shrink-0 mx-auto w-full max-w-4xl flex flex-col items-center gap-0.5 pt-1 text-center">
-        <StudioCreditBadge className="py-0.5" />
+        <StudioCreditBadge className="py-0" />
         <WellnessDisclaimer
           variant="footer"
-          className="mt-0 pt-0 border-t-0"
+          compact
           onOpenAdmin={() => {
             audioService.play('click');
             onOpenAdminHash();

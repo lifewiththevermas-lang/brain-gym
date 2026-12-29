@@ -24,7 +24,6 @@ import type { AccessibilitySettings, AdminAccount, FontScale, Profile } from '..
 import type { IqAgeBand } from '../types/iq';
 import { useLanguage } from '../context/LanguageContext';
 import {
-  CURRENT_SCHEMA_VERSION,
   findActiveAdminByJoinCode,
   MASTER_ADMIN_ID,
   validateAndMigrateData,
@@ -32,9 +31,9 @@ import {
 import { audioService } from '../services/audioService';
 import { WellnessDisclaimer } from '../components/WellnessDisclaimer';
 import { LanguageToggle } from '../components/LanguageToggle';
+import { FeedbackCard } from '../components/FeedbackCard';
 import {
   StudioBrandIcon,
-  StudioCreditBadge,
   STUDIO_MISSION,
   STUDIO_NAME,
   STUDIO_SUBTITLE,
@@ -988,29 +987,30 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         )}
       </section>
 
-      {/* 5. About, Studio Credit, User Guide & Dignified Medical Disclaimer */}
+      {/* 5. Feedback & Suggestions Card (Voice + Email + Copy) */}
+      <FeedbackCard />
+
+      {/* 6. About, Single SUM & SAN LAB Branding, User Guide & Medical Disclaimer */}
       <section className="bg-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-ink">{t.settings.aboutTitle}</h2>
           <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-600">
-            v1.0.0 · {t.settings.schemaLabel}: v{CURRENT_SCHEMA_VERSION} · Locale: {locale}
+            v1.0.0
           </span>
         </div>
-        <p className="text-sm text-slate-600 leading-relaxed">{t.settings.aboutBody}</p>
 
-        {/* Compact SUM & SAN LAB Creator Card */}
+        {/* Single Clean SUM & SAN LAB Branding Block (Zero Duplicate Badge) */}
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 shadow-xs">
-                <StudioBrandIcon className="w-9 h-9" />
-              </div>
-              <div>
-                <p className="text-sm font-extrabold tracking-wide text-ink">{STUDIO_NAME}</p>
-                <p className="text-xs font-semibold text-primary-700">{STUDIO_SUBTITLE}</p>
-              </div>
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <StudioBrandIcon className="w-9 h-9" />
             </div>
-            <StudioCreditBadge compact />
+            <div className="min-w-0">
+              <p className="text-sm font-extrabold tracking-wide text-ink">{STUDIO_NAME}</p>
+              <p className="text-xs font-semibold text-primary-700">
+                {isHindi ? 'सुमन और संदीप की रचना' : STUDIO_SUBTITLE}
+              </p>
+            </div>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
             {isHindi

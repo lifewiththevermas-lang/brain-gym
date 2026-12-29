@@ -167,7 +167,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const baselineCount = Math.min(3, sessions.length);
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col justify-center gap-2 sm:gap-3.5 px-2.5 py-2 sm:px-4 sm:py-4 lg:px-6 overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col justify-evenly sm:justify-center gap-1.5 sm:gap-3.5 px-2.5 py-1.5 sm:px-4 sm:py-4 lg:px-6 overflow-hidden">
       {/* 1. Compact 1-Row Greeting + Streak (No duplicate Guide / Log Out buttons) */}
       <header className="shrink-0 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -205,13 +205,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         className="grid gap-2 sm:gap-3 md:grid-cols-2"
       >
         {/* Tile 1: Cognitive Lab (Teal #0D9488) */}
-        <article className="relative overflow-hidden rounded-2xl border border-slate-200/90 ring-1 ring-primary-200/50 bg-white p-3 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2">
+        <article className="relative overflow-hidden rounded-2xl border border-slate-200/90 ring-1 ring-primary-200/50 bg-white p-2.5 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-1.5 sm:gap-2">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-600 to-teal-400" />
-          <div className="space-y-1.5 sm:space-y-2">
+          <div className="space-y-1 sm:space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-xs">
-                  <Brain className="h-5 w-5" aria-hidden="true" />
+                <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-xs">
+                  <Brain className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
                 <h2 className="text-sm sm:text-xl font-extrabold tracking-tight text-ink leading-tight truncate">
                   {t.homeHub.cognitiveTileTitle}
@@ -238,7 +238,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </p>
 
             {/* Compact Inline Micro-Stats Strip */}
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-2.5 py-0.5 sm:py-1 text-[11px]">
               <span className="font-semibold text-slate-600 truncate">
                 {t.home.readinessLabel}:{' '}
                 <strong className="font-mono font-extrabold tabular-nums text-primary-700">
@@ -293,13 +293,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </article>
 
         {/* Tile 2: IQ Lab (Indigo #4F46E5) */}
-        <article className="relative overflow-hidden rounded-2xl border border-slate-200/90 ring-1 ring-secondary-200/50 bg-white p-3 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2">
+        <article className="relative overflow-hidden rounded-2xl border border-slate-200/90 ring-1 ring-secondary-200/50 bg-white p-2.5 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-1.5 sm:gap-2">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary-600 to-violet-500" />
-          <div className="space-y-1.5 sm:space-y-2">
+          <div className="space-y-1 sm:space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary-600 text-white shadow-xs">
-                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+                <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-secondary-600 text-white shadow-xs">
+                  <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
                 <h2 className="text-sm sm:text-xl font-extrabold tracking-tight text-ink leading-tight truncate">
                   {t.homeHub.iqTileTitle}
@@ -330,7 +330,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </p>
 
             {/* Compact Inline Micro-Stats Strip */}
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-2.5 py-0.5 sm:py-1 text-[11px]">
               <span className="font-semibold text-slate-600 truncate">
                 {isKidsMode ? (
                   <>
@@ -395,7 +395,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           audioService.play('click');
           onOpenAnalytics();
         }}
-        className="shrink-0 flex h-9 sm:h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3 text-left shadow-xs hover:border-primary-300 hover:bg-slate-50 active:scale-[0.99] transition-all"
+        className="shrink-0 flex h-8 sm:h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3 text-left shadow-xs hover:border-primary-300 hover:bg-slate-50 active:scale-[0.99] transition-all"
       >
         <span className="flex items-center gap-2 text-xs font-semibold text-slate-600 truncate">
           <LineChart className="h-4 w-4 shrink-0 text-primary-600" aria-hidden="true" />
@@ -410,7 +410,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </button>
 
       {/* 4. Compact Balanced Footer (SUM & SAN LAB + quiet creator line + WellnessDisclaimer + subtle Admin link) */}
-      <footer className="no-print shrink-0 flex flex-col items-center gap-0.5 pt-0.5 text-center">
+      <footer className="no-print shrink-0 flex flex-col items-center gap-0.5 text-center">
         <div className="flex flex-col items-center">
           <StudioCreditBadge compact className="py-0 text-[11px]" />
           <p className="text-[10px] leading-tight text-slate-400">
@@ -419,8 +419,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
         <WellnessDisclaimer
           variant="footer"
+          compact
           onOpenAdmin={onOpenAdmin}
-          className="mt-0 pt-0 border-t-0 text-[10px]"
         />
       </footer>
     </div>
